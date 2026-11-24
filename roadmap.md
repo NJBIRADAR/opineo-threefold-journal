@@ -5,3 +5,4 @@
 - [x] Article page (TOC, share, outlook, assessment, sources)
 - [x] Reports library, About, Search, Editorial Standards, Subscribe pages
 - [x] Newsletter form shows "opening soon" (owner chose not to store sign-ups yet)
+- [x] Private writers' dashboard: sign-in, approve writers, write/edit/publish articles with images

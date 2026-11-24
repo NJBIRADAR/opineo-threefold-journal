@@ -34,3 +34,5 @@ use the editor.
 - Editorial content lives as typed data in `src/content/` (articles, reports) until a CMS exists. Why: keeps cards, search and pages on one source.
 - Logo variants are derived from the original artwork by recolouring gold accents only, uploaded as asset pointers in `src/assets/`. Why: the logo geometry must never be redrawn.
 - Reports never render a download action without a verified file. Why: brand rule against fake downloads.
+- Dashboard articles live in the `articles` table and are merged with `src/content/articles.ts` via `useAllArticles()`; public reads go through `src/lib/published.functions.ts`. Why: built-in and published pieces share cards, pillar pages, search and article pages.
+- Publishing rights come only from `user_roles` (admin/writer); the first account to sign up becomes admin. Why: owner approves every writer.
