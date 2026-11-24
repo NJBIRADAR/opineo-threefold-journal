@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Pillars are a single taxonomy in `src/lib/pillars.ts`; components read the accent through `[data-pillar]` → `--pillar` tokens, never per-pillar hard-coded classes. Why: the handoff requires one central theme config driving label, accent, logo and nav.
+- Editorial content lives as typed data in `src/content/` (articles, reports) until a CMS exists. Why: keeps cards, search and pages on one source.
+- Logo variants are derived from the original artwork by recolouring gold accents only, uploaded as asset pointers in `src/assets/`. Why: the logo geometry must never be redrawn.
+- Reports never render a download action without a verified file. Why: brand rule against fake downloads.

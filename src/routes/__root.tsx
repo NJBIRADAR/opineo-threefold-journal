@@ -12,22 +12,31 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="wrap flex min-h-[60vh] items-center justify-center py-20">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <p className="eyebrow justify-center">Page not found</p>
+        <h1 className="mt-4 font-serif text-6xl text-foreground">404</h1>
+        <p className="mt-4 text-sm text-muted-foreground">
+          The page you're looking for doesn't exist or has been moved. Try the archive search or return home.
         </p>
-        <div className="mt-6">
+        <div className="mt-8 flex justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-ink px-5 text-sm text-ink-foreground transition-colors hover:bg-ink/85"
           >
             Go home
+          </Link>
+          <Link
+            to="/search"
+            className="inline-flex h-10 items-center justify-center rounded-md border bg-card px-5 text-sm text-foreground transition-colors hover:border-foreground/40"
+          >
+            Search
           </Link>
         </div>
       </div>
@@ -81,21 +90,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "theme-color", content: "#F6F1E7" },
+      { title: "OPINEO INDIA — Decoding Politics & Policy" },
+      {
+        name: "description",
+        content:
+          "Independent, evidence-led analysis of Indian politics and policy: Institutional Analysis, Political Forecasting and Electoral Intelligence.",
+      },
+      { name: "author", content: "OPINEO INDIA" },
+      { property: "og:site_name", content: "OPINEO INDIA" },
+      { property: "og:title", content: "OPINEO INDIA — Decoding Politics & Policy" },
+      {
+        property: "og:description",
+        content: "Institutional Analysis | Political Forecasting | Electoral Intelligence. India & Beyond.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gelasio:ital,wght@0,400;0,600;1,400&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -123,8 +147,21 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <a
+        href="#main"
+        className="sr-only z-50 rounded bg-ink px-4 py-2 text-ink-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
+      <div className="flex min-h-screen flex-col">
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </div>
+      <Toaster position="bottom-center" />
     </QueryClientProvider>
   );
 }

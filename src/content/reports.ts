@@ -1,0 +1,88 @@
+import type { Report } from "./types";
+
+/**
+ * Research library. No report has a published PDF yet, so none shows a download action —
+ * add `file` handling only once a real, verified file exists.
+ */
+export const REPORTS: Report[] = [
+  {
+    slug: "recruitment-fairness-review",
+    pillar: "institutional",
+    title: "India’s Recruitment Systems",
+    subtitle: "A Fairness Review",
+    summary: "Examination integrity, predictability and grievance redress across public recruitment.",
+    status: "In preparation",
+    expected: "Early 2027",
+    format: "PDF",
+  },
+  {
+    slug: "judicial-appointments-policy-review",
+    pillar: "institutional",
+    title: "Judicial Appointments in India",
+    subtitle: "A Policy Review",
+    summary: "The collegium system, the 2015 judgment and options for transparent reform.",
+    status: "Forthcoming",
+    expected: "2027",
+    format: "PDF",
+  },
+  {
+    slug: "fiscal-federalism-review",
+    pillar: "institutional",
+    title: "Federalism in Practice",
+    subtitle: "Centre–State Fiscal Relations",
+    summary: "Finance Commissions, the GST Council and the predictability of transfers.",
+    status: "Forthcoming",
+    expected: "2027",
+    format: "PDF",
+  },
+  {
+    slug: "karnataka-political-outlook-2028",
+    pillar: "political",
+    title: "Karnataka Political Outlook",
+    subtitle: "Scenarios to 2028",
+    summary: "Leadership, organisation and alliances ahead of the next Assembly election.",
+    status: "In preparation",
+    expected: "Early 2027",
+    format: "PDF",
+  },
+  {
+    slug: "coalitions-road-to-2029",
+    pillar: "political",
+    title: "Coalitions and the Road to 2029",
+    subtitle: "Scenarios & Indicators",
+    summary: "The role of regional parties in national government formation.",
+    status: "Forthcoming",
+    expected: "2027",
+    format: "PDF",
+  },
+  {
+    slug: "maharashtra-political-outlook",
+    pillar: "political",
+    title: "Maharashtra Political Outlook",
+    subtitle: "Alliances After the Splits",
+    summary: "Alliance management and factional consolidation through 2029.",
+    status: "Forthcoming",
+    expected: "2027",
+    format: "PDF",
+  },
+  {
+    slug: "karnataka-224-atlas-volume-1",
+    pillar: "electoral",
+    title: "Karnataka 224 Atlas",
+    subtitle: "Vol. 1 · Kalyana-Karnataka",
+    summary: "Constituency files for the Kalyana-Karnataka region, beginning with Aland.",
+    status: "In preparation",
+    expected: "2027",
+    format: "PDF",
+  },
+  {
+    slug: "reading-electoral-data-methods-guide",
+    pillar: "electoral",
+    title: "Reading Electoral Data",
+    subtitle: "A Methods Guide",
+    summary: "Turnout, rolls and results — definitions and good practice for analysis.",
+    status: "Forthcoming",
+    expected: "2027",
+    format: "PDF",
+  },
+];

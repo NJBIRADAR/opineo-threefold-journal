@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as EditorialStandardsRouteImport } from './routes/editorial-standards'
+import { Route as ElectoralIntelligenceRouteImport } from './routes/electoral-intelligence'
+import { Route as InstitutionalAnalysisRouteImport } from './routes/institutional-analysis'
+import { Route as PoliticalForecastingRouteImport } from './routes/political-forecasting'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SubscribeRouteImport } from './routes/subscribe'
+import { Route as AnalysisSlugRouteImport } from './routes/analysis.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorialStandardsRoute = EditorialStandardsRouteImport.update({
+  id: '/editorial-standards',
+  path: '/editorial-standards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElectoralIntelligenceRoute = ElectoralIntelligenceRouteImport.update({
+  id: '/electoral-intelligence',
+  path: '/electoral-intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstitutionalAnalysisRoute = InstitutionalAnalysisRouteImport.update({
+  id: '/institutional-analysis',
+  path: '/institutional-analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticalForecastingRoute = PoliticalForecastingRouteImport.update({
+  id: '/political-forecasting',
+  path: '/political-forecasting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscribeRoute = SubscribeRouteImport.update({
+  id: '/subscribe',
+  path: '/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysisSlugRoute = AnalysisSlugRouteImport.update({
+  id: '/analysis/$slug',
+  path: '/analysis/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
+  '/electoral-intelligence': typeof ElectoralIntelligenceRoute
+  '/institutional-analysis': typeof InstitutionalAnalysisRoute
+  '/political-forecasting': typeof PoliticalForecastingRoute
+  '/reports': typeof ReportsRoute
+  '/search': typeof SearchRoute
+  '/subscribe': typeof SubscribeRoute
+  '/analysis/$slug': typeof AnalysisSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
+  '/electoral-intelligence': typeof ElectoralIntelligenceRoute
+  '/institutional-analysis': typeof InstitutionalAnalysisRoute
+  '/political-forecasting': typeof PoliticalForecastingRoute
+  '/reports': typeof ReportsRoute
+  '/search': typeof SearchRoute
+  '/subscribe': typeof SubscribeRoute
+  '/analysis/$slug': typeof AnalysisSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
+  '/electoral-intelligence': typeof ElectoralIntelligenceRoute
+  '/institutional-analysis': typeof InstitutionalAnalysisRoute
+  '/political-forecasting': typeof PoliticalForecastingRoute
+  '/reports': typeof ReportsRoute
+  '/search': typeof SearchRoute
+  '/subscribe': typeof SubscribeRoute
+  '/analysis/$slug': typeof AnalysisSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/editorial-standards'
+    | '/electoral-intelligence'
+    | '/institutional-analysis'
+    | '/political-forecasting'
+    | '/reports'
+    | '/search'
+    | '/subscribe'
+    | '/analysis/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/editorial-standards'
+    | '/electoral-intelligence'
+    | '/institutional-analysis'
+    | '/political-forecasting'
+    | '/reports'
+    | '/search'
+    | '/subscribe'
+    | '/analysis/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/editorial-standards'
+    | '/electoral-intelligence'
+    | '/institutional-analysis'
+    | '/political-forecasting'
+    | '/reports'
+    | '/search'
+    | '/subscribe'
+    | '/analysis/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  EditorialStandardsRoute: typeof EditorialStandardsRoute
+  ElectoralIntelligenceRoute: typeof ElectoralIntelligenceRoute
+  InstitutionalAnalysisRoute: typeof InstitutionalAnalysisRoute
+  PoliticalForecastingRoute: typeof PoliticalForecastingRoute
+  ReportsRoute: typeof ReportsRoute
+  SearchRoute: typeof SearchRoute
+  SubscribeRoute: typeof SubscribeRoute
+  AnalysisSlugRoute: typeof AnalysisSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editorial-standards': {
+      id: '/editorial-standards'
+      path: '/editorial-standards'
+      fullPath: '/editorial-standards'
+      preLoaderRoute: typeof EditorialStandardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/electoral-intelligence': {
+      id: '/electoral-intelligence'
+      path: '/electoral-intelligence'
+      fullPath: '/electoral-intelligence'
+      preLoaderRoute: typeof ElectoralIntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/institutional-analysis': {
+      id: '/institutional-analysis'
+      path: '/institutional-analysis'
+      fullPath: '/institutional-analysis'
+      preLoaderRoute: typeof InstitutionalAnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/political-forecasting': {
+      id: '/political-forecasting'
+      path: '/political-forecasting'
+      fullPath: '/political-forecasting'
+      preLoaderRoute: typeof PoliticalForecastingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscribe': {
+      id: '/subscribe'
+      path: '/subscribe'
+      fullPath: '/subscribe'
+      preLoaderRoute: typeof SubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analysis/$slug': {
+      id: '/analysis/$slug'
+      path: '/analysis/$slug'
+      fullPath: '/analysis/$slug'
+      preLoaderRoute: typeof AnalysisSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  EditorialStandardsRoute: EditorialStandardsRoute,
+  ElectoralIntelligenceRoute: ElectoralIntelligenceRoute,
+  InstitutionalAnalysisRoute: InstitutionalAnalysisRoute,
+  PoliticalForecastingRoute: PoliticalForecastingRoute,
+  ReportsRoute: ReportsRoute,
+  SearchRoute: SearchRoute,
+  SubscribeRoute: SubscribeRoute,
+  AnalysisSlugRoute: AnalysisSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

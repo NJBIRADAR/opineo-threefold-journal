@@ -14,4 +14,19 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each([
+    "/institutional-analysis",
+    "/political-forecasting",
+    "/electoral-intelligence",
+    "/reports",
+    "/about",
+    "/search",
+    "/subscribe",
+    "/editorial-standards",
+    "/analysis/constituency-files-aland",
+  ])("matches a page for %s", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
+  });
 });
