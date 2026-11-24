@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { ArticleCard } from "@/components/site/ArticleCard";
 import { ReportCover } from "@/components/site/ReportCover";
-import { latestArticles } from "@/content/articles";
+import { useAllArticles } from "@/hooks/use-articles";
 import { PILLARS } from "@/lib/pillars";
 import { searchContent } from "@/lib/search";
 import { cn } from "@/lib/utils";
@@ -40,7 +40,8 @@ function SearchPage() {
   const [value, setValue] = useState(q ?? "");
   useEffect(() => setValue(q ?? ""), [q]);
 
-  const results = q ? searchContent(q) : [];
+  const allArticles = useAllArticles();
+  const results = q ? searchContent(q, allArticles) : [];
   const articles = results.filter((r) => r.type === "article");
   const reports = results.filter((r) => r.type === "report");
   const shown = type === "articles" ? articles : type === "reports" ? reports : results;
@@ -95,7 +96,7 @@ function SearchPage() {
           </div>
           <h2 className="accent-rule mt-12 font-serif text-2xl">Latest analysis</h2>
           <div className="mt-2">
-            {latestArticles(5).map((a) => (
+            {allArticles.slice(0, 5).map((a) => (
               <ArticleCard key={a.slug} article={a} variant="row" />
             ))}
           </div>

@@ -8,14 +8,15 @@ import { PillarLabel } from "@/components/site/PillarMark";
 import { ShareControls } from "@/components/site/ShareControls";
 import { TableOfContents } from "@/components/site/TableOfContents";
 import { getArticle, relatedArticles } from "@/content/articles";
+import { getPublishedArticle } from "@/lib/published.functions";
 import type { Article, Likelihood } from "@/content/types";
 import { logos } from "@/lib/media";
 import { PILLARS } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/analysis/$slug")({
-  loader: ({ params }) => {
-    const article = getArticle(params.slug);
+  loader: async ({ params }) => {
+    const article = getArticle(params.slug) ?? (await getPublishedArticle({ data: { slug: params.slug } }));
     if (!article) throw notFound();
     return { article };
   },

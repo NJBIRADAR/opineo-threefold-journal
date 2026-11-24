@@ -31,13 +31,13 @@ function scoreFields(terms: string[], fields: { text: string; weight: number }[]
 }
 
 /** Search articles and reports. Every query word must appear; titles weigh most. */
-export function searchContent(query: string): SearchResult[] {
+export function searchContent(query: string, articles: Article[] = ARTICLES): SearchResult[] {
   const terms = normalise(query).split(" ").filter((t) => t.length > 0);
   if (terms.length === 0) return [];
 
   const results: SearchResult[] = [];
 
-  for (const a of ARTICLES) {
+  for (const a of articles) {
     const score = scoreFields(terms, [
       { text: normalise(a.title), weight: 5 },
       { text: normalise(`${a.topic} ${PILLARS[a.pillar].name} ${a.kind} ${a.series ?? ""}`), weight: 3 },

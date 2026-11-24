@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import { articlesByPillar } from "@/content/articles";
+import { useAllArticles } from "@/hooks/use-articles";
 import { REPORTS } from "@/content/reports";
 import { PILLARS, type PillarKey } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ export function CategoryPage({
   onTopicChange: (topic: string | undefined) => void;
 }) {
   const pillar = PILLARS[pillarKey];
-  const all = articlesByPillar(pillarKey);
+  const all = useAllArticles().filter((a) => a.pillar === pillarKey);
   const activeTopic = topic && pillar.topics.includes(topic) ? topic : undefined;
   const filtered = activeTopic ? all.filter((a) => a.topic === activeTopic) : all;
   const lead = filtered[0];

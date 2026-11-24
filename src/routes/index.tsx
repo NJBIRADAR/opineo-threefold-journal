@@ -9,7 +9,7 @@ import { SectionHeader } from "@/components/site/SectionHeader";
 import { StandardsStrip } from "@/components/site/StandardsStrip";
 import { ThemesBand } from "@/components/site/ThemesBand";
 import { Button } from "@/components/ui/button";
-import { ARTICLES, latestArticles } from "@/content/articles";
+import { useAllArticles } from "@/hooks/use-articles";
 import { images } from "@/lib/media";
 
 export const Route = createFileRoute("/")({
@@ -34,10 +34,11 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const featured = ARTICLES.filter((a) => a.featured);
+  const all = useAllArticles();
+  const featured = all.filter((a) => a.featured);
   const lead = featured.find((a) => a.pillar === "institutional") ?? featured[0];
   const supporting = featured.filter((a) => a !== lead);
-  const latest = latestArticles().filter((a) => !a.featured);
+  const latest = all.filter((a) => !a.featured);
   const extraSupporting = latest.find((a) => a.pillar === "political");
   const supportList = (extraSupporting ? [...supporting, extraSupporting] : supporting).slice(0, 4);
   const latestGrid = latest.filter((a) => a !== extraSupporting).slice(0, 6);

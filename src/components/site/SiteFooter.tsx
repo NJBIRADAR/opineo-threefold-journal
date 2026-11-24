@@ -64,6 +64,9 @@ export function SiteFooter() {
           <Link to="/subscribe" className={linkCls}>
             Newsletter
           </Link>
+          <Link to="/dashboard" className={linkCls}>
+            Writers' sign-in
+          </Link>
         </div>
       </div>
       <div className="border-t border-ink-border">

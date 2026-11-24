@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as EditorialStandardsRouteImport } from './routes/editorial-standards'
 import { Route as ElectoralIntelligenceRouteImport } from './routes/electoral-intelligence'
 import { Route as InstitutionalAnalysisRouteImport } from './routes/institutional-analysis'
@@ -18,16 +20,27 @@ import { Route as PoliticalForecastingRouteImport } from './routes/political-for
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AnalysisSlugRouteImport } from './routes/analysis.$slug'
+import { Route as AuthenticatedWriteIdRouteImport } from './routes/_authenticated/write.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EditorialStandardsRoute = EditorialStandardsRouteImport.update({
@@ -65,15 +78,26 @@ const SubscribeRoute = SubscribeRouteImport.update({
   path: '/subscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AnalysisSlugRoute = AnalysisSlugRouteImport.update({
   id: '/analysis/$slug',
   path: '/analysis/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedWriteIdRoute = AuthenticatedWriteIdRouteImport.update({
+  id: '/write/$id',
+  path: '/write/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/editorial-standards': typeof EditorialStandardsRoute
   '/electoral-intelligence': typeof ElectoralIntelligenceRoute
   '/institutional-analysis': typeof InstitutionalAnalysisRoute
@@ -81,11 +105,14 @@ export interface FileRoutesByFullPath {
   '/reports': typeof ReportsRoute
   '/search': typeof SearchRoute
   '/subscribe': typeof SubscribeRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/analysis/$slug': typeof AnalysisSlugRoute
+  '/write/$id': typeof AuthenticatedWriteIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/editorial-standards': typeof EditorialStandardsRoute
   '/electoral-intelligence': typeof ElectoralIntelligenceRoute
   '/institutional-analysis': typeof InstitutionalAnalysisRoute
@@ -93,12 +120,16 @@ export interface FileRoutesByTo {
   '/reports': typeof ReportsRoute
   '/search': typeof SearchRoute
   '/subscribe': typeof SubscribeRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/analysis/$slug': typeof AnalysisSlugRoute
+  '/write/$id': typeof AuthenticatedWriteIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/editorial-standards': typeof EditorialStandardsRoute
   '/electoral-intelligence': typeof ElectoralIntelligenceRoute
   '/institutional-analysis': typeof InstitutionalAnalysisRoute
@@ -106,13 +137,16 @@ export interface FileRoutesById {
   '/reports': typeof ReportsRoute
   '/search': typeof SearchRoute
   '/subscribe': typeof SubscribeRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/analysis/$slug': typeof AnalysisSlugRoute
+  '/_authenticated/write/$id': typeof AuthenticatedWriteIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/editorial-standards'
     | '/electoral-intelligence'
     | '/institutional-analysis'
@@ -120,11 +154,14 @@ export interface FileRouteTypes {
     | '/reports'
     | '/search'
     | '/subscribe'
+    | '/dashboard'
     | '/analysis/$slug'
+    | '/write/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/editorial-standards'
     | '/electoral-intelligence'
     | '/institutional-analysis'
@@ -132,11 +169,15 @@ export interface FileRouteTypes {
     | '/reports'
     | '/search'
     | '/subscribe'
+    | '/dashboard'
     | '/analysis/$slug'
+    | '/write/$id'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
+    | '/auth'
     | '/editorial-standards'
     | '/electoral-intelligence'
     | '/institutional-analysis'
@@ -144,12 +185,16 @@ export interface FileRouteTypes {
     | '/reports'
     | '/search'
     | '/subscribe'
+    | '/_authenticated/dashboard'
     | '/analysis/$slug'
+    | '/_authenticated/write/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   EditorialStandardsRoute: typeof EditorialStandardsRoute
   ElectoralIntelligenceRoute: typeof ElectoralIntelligenceRoute
   InstitutionalAnalysisRoute: typeof InstitutionalAnalysisRoute
@@ -169,11 +214,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/editorial-standards': {
@@ -225,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/analysis/$slug': {
       id: '/analysis/$slug'
       path: '/analysis/$slug'
@@ -232,12 +298,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnalysisSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/write/$id': {
+      id: '/_authenticated/write/$id'
+      path: '/write/$id'
+      fullPath: '/write/$id'
+      preLoaderRoute: typeof AuthenticatedWriteIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedWriteIdRoute: typeof AuthenticatedWriteIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedWriteIdRoute: AuthenticatedWriteIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   EditorialStandardsRoute: EditorialStandardsRoute,
   ElectoralIntelligenceRoute: ElectoralIntelligenceRoute,
   InstitutionalAnalysisRoute: InstitutionalAnalysisRoute,
