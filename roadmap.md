@@ -4,4 +4,4 @@
 - [x] Three pillar pages with topic filters and 7-part frameworks
 - [x] Article page (TOC, share, outlook, assessment, sources)
 - [x] Reports library, About, Search, Editorial Standards, Subscribe pages
-- [ ] Newsletter sign-ups — waiting on owner's answer (store with Lovable Cloud or not yet)
+- [x] Newsletter form shows "opening soon" (owner chose not to store sign-ups yet)
