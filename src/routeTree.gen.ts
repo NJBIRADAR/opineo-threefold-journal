@@ -20,6 +20,7 @@ import { Route as PoliticalForecastingRouteImport } from './routes/political-for
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
+import { Route as UpscCornerRouteImport } from './routes/upsc-corner'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AnalysisSlugRouteImport } from './routes/analysis.$slug'
 import { Route as AuthenticatedWriteIdRouteImport } from './routes/_authenticated/write.$id'
@@ -78,6 +79,11 @@ const SubscribeRoute = SubscribeRouteImport.update({
   path: '/subscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UpscCornerRoute = UpscCornerRouteImport.update({
+  id: '/upsc-corner',
+  path: '/upsc-corner',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/reports': typeof ReportsRoute
   '/search': typeof SearchRoute
   '/subscribe': typeof SubscribeRoute
+  '/upsc-corner': typeof UpscCornerRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/analysis/$slug': typeof AnalysisSlugRoute
   '/write/$id': typeof AuthenticatedWriteIdRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/reports': typeof ReportsRoute
   '/search': typeof SearchRoute
   '/subscribe': typeof SubscribeRoute
+  '/upsc-corner': typeof UpscCornerRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/analysis/$slug': typeof AnalysisSlugRoute
   '/write/$id': typeof AuthenticatedWriteIdRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/reports': typeof ReportsRoute
   '/search': typeof SearchRoute
   '/subscribe': typeof SubscribeRoute
+  '/upsc-corner': typeof UpscCornerRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/analysis/$slug': typeof AnalysisSlugRoute
   '/_authenticated/write/$id': typeof AuthenticatedWriteIdRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/search'
     | '/subscribe'
+    | '/upsc-corner'
     | '/dashboard'
     | '/analysis/$slug'
     | '/write/$id'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/search'
     | '/subscribe'
+    | '/upsc-corner'
     | '/dashboard'
     | '/analysis/$slug'
     | '/write/$id'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/search'
     | '/subscribe'
+    | '/upsc-corner'
     | '/_authenticated/dashboard'
     | '/analysis/$slug'
     | '/_authenticated/write/$id'
@@ -202,6 +214,7 @@ export interface RootRouteChildren {
   ReportsRoute: typeof ReportsRoute
   SearchRoute: typeof SearchRoute
   SubscribeRoute: typeof SubscribeRoute
+  UpscCornerRoute: typeof UpscCornerRoute
   AnalysisSlugRoute: typeof AnalysisSlugRoute
 }
 
@@ -284,6 +297,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/upsc-corner': {
+      id: '/upsc-corner'
+      path: '/upsc-corner'
+      fullPath: '/upsc-corner'
+      preLoaderRoute: typeof UpscCornerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -333,6 +353,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReportsRoute: ReportsRoute,
   SearchRoute: SearchRoute,
   SubscribeRoute: SubscribeRoute,
+  UpscCornerRoute: UpscCornerRoute,
   AnalysisSlugRoute: AnalysisSlugRoute,
 }
 export const routeTree = rootRouteImport
