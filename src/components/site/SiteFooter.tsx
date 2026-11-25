@@ -37,6 +37,9 @@ export function SiteFooter() {
           <Link to="/electoral-intelligence" className={linkCls}>
             Electoral Intelligence
           </Link>
+          <Link to="/upsc-corner" className={linkCls}>
+            OPINEO UPSC CORNER
+          </Link>
           <Link to="/reports" className={linkCls}>
             Reports
           </Link>
@@ -61,14 +64,11 @@ export function SiteFooter() {
           <Link to="/search" className={linkCls}>
             Search Archive
           </Link>
-          <Link to="/upsc-corner" className={linkCls}>
-            OPINEO UPSC CORNER
-          </Link>
           <Link to="/subscribe" className={linkCls}>
             Newsletter
           </Link>
           <Link to="/dashboard" className={linkCls}>
-            Writers' sign-in
+            Writers Desk
           </Link>
         </div>
       </div>
