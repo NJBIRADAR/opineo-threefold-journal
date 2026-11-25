@@ -53,7 +53,15 @@ function TitleLink({ article, className }: { article: Article; className?: strin
 
 type Variant = "lead" | "grid" | "list" | "row" | "mini";
 
-export function ArticleCard({ article, variant = "grid" }: { article: Article; variant?: Variant }) {
+export function ArticleCard({
+  article,
+  variant = "grid",
+  imageClassName,
+}: {
+  article: Article;
+  variant?: Variant;
+  imageClassName?: string;
+}) {
   if (variant === "lead") {
     return (
       <article
@@ -139,7 +147,7 @@ export function ArticleCard({ article, variant = "grid" }: { article: Article; v
       data-pillar={article.pillar}
       className="group relative flex h-full flex-col overflow-hidden rounded-md border bg-card shadow-card transition-shadow hover:shadow-lift"
     >
-      <Thumb article={article} className="aspect-[16/10]" />
+      <Thumb article={article} className={cn("aspect-[16/10]", imageClassName)} />
       <div className="flex flex-1 flex-col gap-2.5 p-4 md:p-5">
         <PillarLabel pillar={article.pillar} className="text-[0.625rem]" />
         <h3 className="font-serif text-xl leading-snug">

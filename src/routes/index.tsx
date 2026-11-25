@@ -101,7 +101,7 @@ function HomePage() {
           <SectionHeader title="Latest Analysis" description="Recent work across our three editorial themes." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {latestGrid.map((a) => (
-              <ArticleCard key={a.slug} article={a} />
+              <ArticleCard key={a.slug} article={a} imageClassName="aspect-[16/5]" />
             ))}
           </div>
         </section>
