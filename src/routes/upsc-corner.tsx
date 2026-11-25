@@ -67,7 +67,7 @@ function UpscCornerPage() {
   return (
     <div>
       <section className="wrap pt-10 pb-14 md:pt-16 md:pb-20">
-        <div className="mx-auto max-w-3xl overflow-hidden rounded-md bg-ink shadow-lift">
+        <div className="mx-auto max-w-3xl">
           <img
             src={logo.url}
             alt="OPINEO UPSC CORNER"
@@ -98,9 +98,9 @@ function UpscCornerPage() {
       <section className="border-t">
         <div className="wrap py-14 md:py-20">
           <h2 className="label-caps mb-10 text-center text-muted-foreground">Our Academic Approach</h2>
-          <div className="grid gap-px overflow-hidden rounded-md border bg-border md:grid-cols-2">
+          <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
             {APPROACH.map((a) => (
-              <article key={a.n} className="bg-card p-7 md:p-10">
+              <article key={a.n} className="border-t pt-6">
                 <div className="font-serif text-sm text-gold">{a.n}</div>
                 <h3 className="mt-2 text-2xl">{a.title}</h3>
                 <ul className="mt-5 space-y-3 text-[0.95rem] leading-relaxed text-muted-foreground">
@@ -124,11 +124,8 @@ function UpscCornerPage() {
             <span className="size-1.5 rotate-45 bg-gold" />
             <span className="h-px w-12 bg-gold" />
           </div>
-          <p className="font-serif text-6xl font-bold leading-none tracking-tight sm:text-7xl md:text-9xl">
-            COMING SOON<span className="text-gold">...</span>
-          </p>
-          <p className="mx-auto mt-8 max-w-md text-muted-foreground">
-            The platform is currently under development and will be launching soon.
+          <p className="font-serif text-5xl font-bold leading-tight sm:text-7xl md:text-8xl lg:text-9xl">
+            <span className="block sm:inline">COMING </span>SOON<span className="text-gold">...</span>
           </p>
         </div>
       </section>

@@ -61,6 +61,9 @@ export function SiteFooter() {
           <Link to="/search" className={linkCls}>
             Search Archive
           </Link>
+          <Link to="/upsc-corner" className={linkCls}>
+            OPINEO UPSC CORNER
+          </Link>
           <Link to="/subscribe" className={linkCls}>
             Newsletter
           </Link>
