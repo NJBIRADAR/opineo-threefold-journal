@@ -15,7 +15,9 @@ export function SiteFooter() {
             <BrandLogo tone="white" className="w-40" />
           </Link>
           <p className="mt-6 text-sm leading-relaxed text-ink-muted">
-            Decoding Politics &amp; Policy. Independent perspectives for a more informed India — and beyond.
+            Decoding Politics. Policy. People.
+            <br />
+            Independent perspectives for a more informed India and beyond.
           </p>
           <a
             href={INSTAGRAM_URL}

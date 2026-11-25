@@ -57,7 +57,9 @@ function HomePage() {
             <span className="text-institutional">People.</span>
           </h1>
           <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-foreground/75 md:text-base">
-            In-depth analysis. Data-driven insights. A deeper understanding of India.
+            In-depth analysis. Data-driven insights.
+            <br />
+            A deeper understanding of India.
           </p>
           <Button asChild variant="ink" size="lg" className="mt-8">
             <a href="#featured">
