@@ -15,7 +15,7 @@ export const NAV_ITEMS: { label: string; to: NavPath; pillar?: PillarKey }[] = [
   { label: "Political Forecasting", to: "/political-forecasting", pillar: "political" },
   { label: "Electoral Intelligence", to: "/electoral-intelligence", pillar: "electoral" },
   { label: "Reports", to: "/reports" },
-  { label: "Opineo UPSC Corner", to: "/upsc-corner" },
+  { label: "OPINEO UPSC CORNER", to: "/upsc-corner" },
   { label: "About", to: "/about" },
 ];
 
