@@ -27,7 +27,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="-ml-2 size-11 lg:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="-ml-2 size-11 xl:hidden" aria-label="Open menu">
                 <Menu className="!size-6" />
               </Button>
             </SheetTrigger>
@@ -104,14 +104,14 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        <nav aria-label="Primary" className="hidden h-full items-center gap-6 lg:flex xl:gap-8">
+        <nav aria-label="Primary" className="hidden h-full items-center gap-4 xl:flex">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               data-pillar={item.pillar}
               activeOptions={{ exact: item.to === "/" }}
-              className="relative flex h-full items-center text-[0.8125rem] text-foreground/80 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-pillar after:transition-transform hover:text-foreground hover:after:scale-x-100 data-[status=active]:font-bold data-[status=active]:text-foreground data-[status=active]:after:scale-x-100"
+              className="relative flex h-full items-center whitespace-nowrap text-[0.8125rem] text-foreground/80 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-pillar after:transition-transform hover:text-foreground hover:after:scale-x-100 data-[status=active]:font-bold data-[status=active]:text-foreground data-[status=active]:after:scale-x-100"
             >
               {item.label}
             </Link>
