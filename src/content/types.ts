@@ -29,6 +29,7 @@ export interface Article {
   title: string;
   deck: string;
   date: string; // ISO yyyy-mm-dd
+  publishedAt?: string;
   image: string;
   imageAlt: string;
   imagePosition?: string;

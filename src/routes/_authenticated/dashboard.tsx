@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import { LogOut, PenLine, Plus } from "lucide-react";
+import { LogOut, PenLine, Plus, Star } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { canManageArticle } from "@/lib/article-feed";
 import { useWriterRoles } from "@/hooks/use-writer";
 import { supabase } from "@/integrations/supabase/client";
 import { PILLARS, isPillarKey } from "@/lib/pillars";
@@ -76,12 +77,26 @@ function Dashboard() {
 }
 
 function ArticleList({ userId, isAdmin }: { userId: string; isAdmin: boolean }) {
+  const qc = useQueryClient();
+  const feature = useMutation({
+    mutationFn: async ({ id, featured }: { id: string; featured: boolean }) => {
+      const { error } = await supabase.from("articles").update({ featured }).eq("id", id).select("id").single();
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["dash-articles"] });
+      void qc.invalidateQueries({ queryKey: ["published-articles"] });
+      void qc.invalidateQueries({ queryKey: ["article-edit"] });
+      toast.success("Featured choice saved");
+    },
+    onError: () => toast.error("Couldn't change the featured choice. Please try again."),
+  });
   const { data, isLoading } = useQuery({
     queryKey: ["dash-articles"],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("articles")
-        .select("id, title, pillar, status, updated_at, author_id, slug")
+        .select("id, title, pillar, status, updated_at, author_id, slug, featured")
         .order("updated_at", { ascending: false });
       if (error) throw error;
       return data;
@@ -100,7 +115,7 @@ function ArticleList({ userId, isAdmin }: { userId: string; isAdmin: boolean }) 
       ) : (
         <ul className="mt-4 divide-y rounded-md border bg-card">
           {data.map((a) => {
-            const canEdit = isAdmin || a.author_id === userId;
+            const canEdit = canManageArticle(a.author_id, userId, isAdmin);
             return (
               <li key={a.id} data-pillar={a.pillar} className="flex flex-wrap items-center gap-3 px-4 py-3">
                 <span className="size-2.5 shrink-0 rounded-full bg-pillar" aria-hidden />
@@ -124,6 +139,17 @@ function ArticleList({ userId, isAdmin }: { userId: string; isAdmin: boolean }) 
                   <Link to="/analysis/$slug" params={{ slug: a.slug }} className="text-xs font-bold hover:underline">
                     View
                   </Link>
+                )}
+                {canEdit && (
+                  <Button
+                    size="sm"
+                    variant={a.featured ? "ink" : "outline"}
+                    aria-pressed={a.featured}
+                    disabled={feature.isPending}
+                    onClick={() => feature.mutate({ id: a.id, featured: !a.featured })}
+                  >
+                    <Star /> {a.featured ? "Featured" : "Feature"}
+                  </Button>
                 )}
                 {canEdit && (
                   <Link to="/write/$id" params={{ id: a.id }} className="inline-flex items-center gap-1 text-xs font-bold hover:underline">

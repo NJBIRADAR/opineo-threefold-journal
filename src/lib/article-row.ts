@@ -45,6 +45,8 @@ export function rowToArticle(row: ArticleRow): Article {
     title: row.title,
     deck: row.deck,
     date: (row.published_at ?? row.created_at).slice(0, 10),
+    publishedAt: row.published_at ?? row.created_at,
+    featured: row.featured,
     image: row.image_url || images.heroParliament,
     imageAlt: row.image_alt || row.title,
     sections,

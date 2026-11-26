@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import type { ContentKind } from "@/content/types";
 import { publishedArticlesQuery } from "@/hooks/use-articles";
@@ -42,6 +43,7 @@ interface Form {
   sources: string;
   status: "draft" | "published";
   slug: string;
+  featured: boolean;
 }
 
 const EMPTY: Form = {
@@ -57,6 +59,7 @@ const EMPTY: Form = {
   sources: "",
   status: "draft",
   slug: "",
+  featured: false,
 };
 
 const selectCls = "h-10 w-full rounded-md border bg-card px-3 text-sm";
@@ -97,6 +100,7 @@ function Editor() {
       sources: r.sources.join("\n"),
       status: r.status === "published" ? "published" : "draft",
       slug: r.slug,
+      featured: r.featured,
     });
   }, [existing.data]);
 
@@ -140,6 +144,7 @@ function Editor() {
       assessment: f.assessment.trim(),
       sources: f.sources.split("\n").map((s) => s.trim()).filter(Boolean),
       status,
+      featured: f.featured,
     };
     const res = isNew
       ? await supabase
@@ -221,6 +226,10 @@ function Editor() {
         <div className="grid gap-1.5">
           <Label htmlFor="title">Headline</Label>
           <Input id="title" value={f.title} maxLength={300} onChange={(e) => set("title", e.target.value)} className="font-serif text-lg" />
+        </div>
+        <div className="flex items-center gap-3">
+          <Switch id="featured" checked={f.featured} onCheckedChange={(checked) => set("featured", checked)} />
+          <Label htmlFor="featured">Featured Analysis</Label>
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="deck">Short summary</Label>

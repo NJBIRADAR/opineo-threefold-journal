@@ -7,3 +7,5 @@
 - [x] Newsletter form shows "opening soon" (owner chose not to store sign-ups yet)
 - [x] Private writers' dashboard: sign-in, approve writers, write/edit/publish articles with images
 - [x] UPSC Corner pre-launch page: original logo, academic overview, coming-soon announcement and mobile/desktop checks
+- [x] Show newly published articles in homepage Latest Analysis within seconds.
+- [x] Let authors and admins feature articles from the dashboard.

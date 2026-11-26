@@ -35,5 +35,7 @@ use the editor.
 - Logo variants are derived from the original artwork by recolouring gold accents only, uploaded as asset pointers in `src/assets/`. Why: the logo geometry must never be redrawn.
 - Reports never render a download action without a verified file. Why: brand rule against fake downloads.
 - Dashboard articles live in the `articles` table and are merged with `src/content/articles.ts` via `useAllArticles()`; public reads go through `src/lib/published.functions.ts`. Why: built-in and published pieces share cards, pillar pages, search and article pages.
+- Public article queries refresh every three seconds while visible; ordering uses full publication timestamps and Latest includes featured articles. Why: new publications from every pillar must appear without reloads or same-day ordering errors.
+- Featured choices persist on articles under existing author/admin update policies; dashboard and editor share that field. Why: featuring must survive sessions without granting other writers edit rights.
 - Publishing rights come only from `user_roles` (admin/writer); the first account to sign up becomes admin. Why: owner approves every writer.
 - Educational verticals use independent leaf routes; UPSC Corner is linked from shared top navigation and the footer without becoming a political pillar. Why: keeps it discoverable while preserving the three-pillar taxonomy.

@@ -20,6 +20,7 @@ export type Database = {
           author_id: string
           created_at: string
           deck: string
+          featured: boolean
           id: string
           image_alt: string
           image_url: string | null
@@ -39,6 +40,7 @@ export type Database = {
           author_id?: string
           created_at?: string
           deck?: string
+          featured?: boolean
           id?: string
           image_alt?: string
           image_url?: string | null
@@ -58,6 +60,7 @@ export type Database = {
           author_id?: string
           created_at?: string
           deck?: string
+          featured?: boolean
           id?: string
           image_alt?: string
           image_url?: string | null

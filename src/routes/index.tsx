@@ -11,6 +11,7 @@ import { ThemesBand } from "@/components/site/ThemesBand";
 import { Button } from "@/components/ui/button";
 import { useAllArticles } from "@/hooks/use-articles";
 import { images } from "@/lib/media";
+import { latestArticles } from "@/lib/article-feed";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,6 +29,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: images.heroParliament },
+      { name: "twitter:image", content: images.heroParliament },
     ],
   }),
   component: HomePage,
@@ -36,12 +39,10 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const all = useAllArticles();
   const featured = all.filter((a) => a.featured);
-  const lead = featured.find((a) => a.pillar === "institutional") ?? featured[0];
+  const lead = featured[0];
   const supporting = featured.filter((a) => a !== lead);
-  const latest = all.filter((a) => !a.featured);
-  const extraSupporting = latest.find((a) => a.pillar === "political");
-  const supportList = (extraSupporting ? [...supporting, extraSupporting] : supporting).slice(0, 4);
-  const latestGrid = latest.filter((a) => a !== extraSupporting).slice(0, 6);
+  const supportList = supporting.slice(0, 4);
+  const latestGrid = latestArticles(all);
 
   return (
     <>
