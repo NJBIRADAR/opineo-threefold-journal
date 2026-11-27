@@ -39,6 +39,7 @@ export const Route = createFileRoute("/analysis/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:image", content: a.image },
       ],
+      links: [{ rel: "canonical", href: `https://opineoindia.com/analysis/${a.slug}` }],
     };
   },
   notFoundComponent: () => (
