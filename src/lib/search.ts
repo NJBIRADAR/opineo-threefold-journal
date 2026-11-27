@@ -24,13 +24,14 @@ function scoreFields(terms: string[], fields: { text: string; weight: number }[]
     for (const f of fields) {
       if (f.text.includes(term)) best = Math.max(best, f.weight);
     }
-    if (best === 0) return 0; // every term must match somewhere
-    total += best;
+    // Reward each matched term, but do not discard a useful result merely
+    // because one query word is absent from the article text.
+    if (best > 0) total += best;
   }
   return total;
 }
 
-/** Search articles and reports. Every query word must appear; titles weigh most. */
+/** Search articles and reports. Results are ranked by the query terms they match; titles weigh most. */
 export function searchContent(query: string, articles: Article[] = ARTICLES): SearchResult[] {
   const terms = normalise(query).split(" ").filter((t) => t.length > 0);
   if (terms.length === 0) return [];
