@@ -39,10 +39,9 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const all = useAllArticles();
   const featured = all.filter((a) => a.featured);
-  const lead = featured[0];
-  const supporting = featured.filter((a) => a !== lead);
-  const supportList = supporting.slice(0, 4);
   const latestGrid = latestArticles(all);
+  const lead = featured[0] ?? latestGrid[0];
+  const supportList = (featured.length > 0 ? featured.filter((a) => a !== lead) : latestGrid.slice(1)).slice(0, 4);
 
   return (
     <>
