@@ -35,7 +35,9 @@ export const Route = createFileRoute("/analysis/$slug")({
         { property: "og:type", content: "article" },
         { property: "article:published_time", content: a.date },
         { property: "article:section", content: PILLARS[a.pillar].name },
+        { property: "og:image", content: a.image },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: a.image },
       ],
     };
   },
