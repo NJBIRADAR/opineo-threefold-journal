@@ -29,3 +29,13 @@ set
   file_size_limit = 8388608,
   allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp']
 where id = 'article-images';
+
+-- Convert existing signed URLs for this public editorial bucket to stable URLs.
+-- External image URLs are left untouched.
+update public.articles
+set image_url = regexp_replace(
+  image_url,
+  '/storage/v1/object/sign/article-images/([^?]+).*$', 
+  '/storage/v1/object/public/article-images/\1'
+)
+where image_url like '%/storage/v1/object/sign/article-images/%';
