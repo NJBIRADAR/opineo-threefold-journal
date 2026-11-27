@@ -10,8 +10,8 @@ function article(slug: string, pillar: Article["pillar"], publishedAt: string, f
 }
 
 describe("Live homepage articles", () => {
-  it("checks for publication updates every three seconds", () => {
-    expect(ARTICLE_REFRESH_MS).toBe(3000);
+  it("checks for publication updates once per minute", () => {
+    expect(ARTICLE_REFRESH_MS).toBe(60_000);
     expect(publishedArticlesQuery.refetchInterval).toBe(3000);
   });
   it.each(["institutional", "political", "electoral"] as const)("puts a newly published %s article first, even when featured", (pillar) => {
