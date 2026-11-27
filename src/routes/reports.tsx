@@ -90,7 +90,7 @@ function ReportsPage() {
       {list.length === 0 ? (
         <p className="py-16 text-center text-sm text-muted-foreground">No reports match your search.</p>
       ) : (
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 pb-20 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 pb-20 md:grid-cols-3 lg:gap-x-8">
           {list.map((r) => (
             <ReportCard key={r.slug} report={r} />
           ))}

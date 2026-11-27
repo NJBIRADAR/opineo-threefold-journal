@@ -2,61 +2,20 @@ import { Link } from "@tanstack/react-router";
 import { BellRing } from "lucide-react";
 
 import type { Report } from "@/content/types";
-import { logos } from "@/lib/media";
+import { reportCovers } from "@/lib/media";
 import { PILLARS } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 
-const BARS = [22, 34, 28, 46, 40, 58, 52, 72];
-
-/**
- * A4 report cover: matte black, thin pillar border, logo upper-right, white serif title,
- * arcs/data motif lower-right, bottom-centred pillar label and divider ornament.
- * Structurally identical for all three pillars.
- */
+/** Original owner-supplied report artwork, shown at its native A4-like ratio. */
 export function ReportCover({ report, className }: { report: Report; className?: string }) {
   const pillar = PILLARS[report.pillar];
   return (
-    <div
-      data-pillar={report.pillar}
-      data-surface="ink"
-      className={cn(
-        "relative isolate flex aspect-[1/1.414] flex-col overflow-hidden rounded-[3px] bg-ink p-[9%] text-ink-foreground",
-        className,
-      )}
-      role="img"
-      aria-label={`${pillar.name} report cover: ${report.title} — ${report.subtitle}`}
-    >
-      <div className="pointer-events-none absolute inset-[3.5%] border border-pillar/70" aria-hidden />
-      <div className="arc-lines pointer-events-none absolute inset-0 -z-10 opacity-90" aria-hidden />
-      <div
-        className="pointer-events-none absolute -bottom-[18%] -right-[18%] -z-10 size-[70%] rounded-full bg-pillar/25 blur-2xl"
-        aria-hidden
-      />
-      <div className="relative flex items-start justify-between">
-        <span className="mt-[4%] block h-px w-[22%] bg-pillar" aria-hidden />
-        <img src={logos.stacked.white[report.pillar]} alt="" className="w-[28%]" />
-      </div>
-      <div className="relative mt-[12%]">
-        <p className="font-serif text-[clamp(0.95rem,2.1vw,1.45rem)] leading-[1.08] text-balance">
-          {report.title}
-        </p>
-        <span className="mt-[6%] block h-px w-[22%] bg-pillar" aria-hidden />
-        <p className="mt-[5%] font-serif text-[clamp(0.6rem,1vw,0.8rem)] italic text-pillar">{report.subtitle}</p>
-      </div>
-      <div className="absolute bottom-[16%] right-[9%] flex items-end gap-[3px]" aria-hidden>
-        {BARS.map((h, i) => (
-          <span key={i} className="w-[5px] rounded-t-[1px] bg-pillar" style={{ height: `${h * 0.6}px`, opacity: 0.35 + i * 0.08 }} />
-        ))}
-      </div>
-      <div className="relative mt-auto text-center">
-        <p className="text-[clamp(0.4rem,0.62vw,0.55rem)] font-bold tracking-[0.3em] text-pillar">{pillar.label}</p>
-        <div className="mx-auto mt-[4%] flex w-[40%] items-center gap-1.5" aria-hidden>
-          <span className="h-px flex-1 bg-pillar/70" />
-          <span className="size-1 rotate-45 bg-pillar" />
-          <span className="h-px flex-1 bg-pillar/70" />
-        </div>
-      </div>
-    </div>
+    <img
+      src={reportCovers[report.pillar]}
+      alt={`${pillar.name} report cover`}
+      loading="eager"
+      className={cn("block aspect-[1055/1491] w-full rounded-[3px] object-cover", className)}
+    />
   );
 }
 

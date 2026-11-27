@@ -52,6 +52,14 @@ describe("Editorial rules", () => {
     for (const a of ARTICLES) expect(a.sources.length).toBeGreaterThan(0);
   });
 
+  it.each([
+    ["institutional", "Institutional Analysis"],
+    ["political", "Political Forecasting"],
+    ["electoral", "Electoral Intelligence"],
+  ] as const)("names the %s report after its uploaded cover", (pillar, title) => {
+    expect(REPORTS.find((r) => r.pillar === pillar)?.title).toBe(title);
+  });
+
   it("never offers a report download without a real file", () => {
     for (const r of REPORTS) expect(r).not.toHaveProperty("file");
   });
@@ -83,7 +91,7 @@ describe("Search", () => {
   });
 
   it("returns reports as well as articles", () => {
-    expect(searchContent("atlas").some((x) => x.type === "report")).toBe(true);
+    expect(searchContent("Electoral Intelligence").some((x) => x.type === "report")).toBe(true);
   });
 
   it("returns nothing for an empty query", () => {

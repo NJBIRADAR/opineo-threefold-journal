@@ -9,5 +9,5 @@
 - [x] UPSC Corner pre-launch page: original logo, academic overview, coming-soon announcement and mobile/desktop checks
 - [x] Show newly published articles in homepage Latest Analysis within seconds.
 - [x] Let authors and admins feature articles from the dashboard.
-- [ ] Use uploaded covers for three theme reports and match report titles.
-- [ ] Preserve uploaded story templates for suitable future use.
+- [x] Use uploaded covers for three theme reports and match report titles.
+- [x] Use uploaded story templates as interactive theme cards on the homepage.

@@ -14,6 +14,12 @@ import votersQueue from "@/assets/voters-queue.jpg.asset.json";
 import countingCentre from "@/assets/counting-centre.webp.asset.json";
 import sugarcaneBelt from "@/assets/sugarcane-belt.webp.asset.json";
 import mumbai from "@/assets/mumbai-mantralaya.webp.asset.json";
+import reportInstitutional from "@/assets/report-institutional.png.asset.json";
+import reportPolitical from "@/assets/report-political.png.asset.json";
+import reportElectoral from "@/assets/report-electoral.png.asset.json";
+import storyInstitutional from "@/assets/story-institutional.png.asset.json";
+import storyPolitical from "@/assets/story-political.png.asset.json";
+import storyElectoral from "@/assets/story-electoral.png.asset.json";
 
 import lockupInk from "@/assets/logo-lockup-ink-gold.png.asset.json";
 import lockupWhite from "@/assets/logo-lockup-white-gold.png.asset.json";
@@ -43,6 +49,19 @@ export const images = {
   countingCentre: countingCentre.url,
   sugarcaneBelt: sugarcaneBelt.url,
   mumbai: mumbai.url,
+} as const;
+
+/** Owner-supplied report covers and vertical story templates, preserved without alteration. */
+export const reportCovers = {
+  institutional: reportInstitutional.url,
+  political: reportPolitical.url,
+  electoral: reportElectoral.url,
+} as const;
+
+export const storyTemplates = {
+  institutional: storyInstitutional.url,
+  political: storyPolitical.url,
+  electoral: storyElectoral.url,
 } as const;
 
 /**
