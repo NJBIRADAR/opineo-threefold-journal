@@ -32,6 +32,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: images.heroParliament },
       { name: "twitter:image", content: images.heroParliament },
     ],
+    links: [{ rel: "canonical", href: "https://opineoindia.com/" }],
   }),
   component: HomePage,
 });
