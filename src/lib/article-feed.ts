@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 
-export const ARTICLE_REFRESH_MS = 3_000;
+// Editorial updates do not require a three-second poll; refresh once per minute.
+export const ARTICLE_REFRESH_MS = 60_000;
 
 export function mergeArticles(published: Article[], builtIn: Article[]): Article[] {
   const slugs = new Set(published.map((article) => article.slug));
