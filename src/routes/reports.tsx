@@ -22,6 +22,7 @@ export const Route = createFileRoute("/reports")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://opineoindia.com/reports" }],
   }),
   component: ReportsPage,
 });
