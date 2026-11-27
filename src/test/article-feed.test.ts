@@ -12,7 +12,7 @@ function article(slug: string, pillar: Article["pillar"], publishedAt: string, f
 describe("Live homepage articles", () => {
   it("checks for publication updates once per minute", () => {
     expect(ARTICLE_REFRESH_MS).toBe(60_000);
-    expect(publishedArticlesQuery.refetchInterval).toBe(3000);
+    expect(publishedArticlesQuery.refetchInterval).toBe(60_000);
   });
   it.each(["institutional", "political", "electoral"] as const)("puts a newly published %s article first, even when featured", (pillar) => {
     const older = article("earlier", "institutional", "2026-11-26T10:00:00Z");
