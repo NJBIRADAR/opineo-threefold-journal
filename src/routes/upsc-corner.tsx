@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import logo from "@/assets/opineo-upsc-corner-logo.jpg";
+const logo = "/images/logos/opineo-upsc-corner-logo.jpg";
 
 export const Route = createFileRoute("/upsc-corner")({
   head: () => ({

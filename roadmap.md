@@ -9,4 +9,4 @@
 - [x] UPSC Corner pre-launch page: original logo, academic overview, coming-soon announcement and mobile/desktop checks
 - [x] Show newly published articles in homepage Latest Analysis within seconds.
 - [x] Let authors and admins feature articles from the dashboard.
-- [x] Store all original website images as real files in the repository so they are visible in GitHub.
+- [x] Store all original website images as real files under `public/images/`, with local path references and no asset pointers, so they are visible in GitHub.

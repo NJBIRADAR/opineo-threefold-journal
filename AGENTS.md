@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 - Pillars are a single taxonomy in `src/lib/pillars.ts`; components read the accent through `[data-pillar]` → `--pillar` tokens, never per-pillar hard-coded classes. Why: the handoff requires one central theme config driving label, accent, logo and nav.
 - Editorial content lives as typed data in `src/content/` (articles, reports) until a CMS exists. Why: keeps cards, search and pages on one source.
-- Logo variants are derived from the original artwork by recolouring gold accents only and stored as original image files in `src/assets/`; all site images remain real files in the repository, not CDN pointer files. Why: the logo geometry must never be redrawn, and the owner requires every image to be visible in GitHub.
+- Logo variants are derived from the original artwork by recolouring gold accents only and stored as original image files in `public/images/logos/`; all site images remain real files under `public/images/`, referenced by local paths rather than CDN pointer files. Why: the logo geometry must never be redrawn, and the owner requires every image to be visible in GitHub.
 - Reports never render a download action without a verified file. Why: brand rule against fake downloads.
 - Dashboard articles live in the `articles` table and are merged with `src/content/articles.ts` via `useAllArticles()`; public reads go through `src/lib/published.functions.ts`. Why: built-in and published pieces share cards, pillar pages, search and article pages.
 - Public article queries refresh every three seconds while visible; ordering uses full publication timestamps and Latest includes featured articles. Why: new publications from every pillar must appear without reloads or same-day ordering errors.
