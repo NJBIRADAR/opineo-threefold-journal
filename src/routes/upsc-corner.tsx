@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import logo from "@/assets/opineo-upsc-corner-logo.jpg.asset.json";
+import logo from "@/assets/opineo-upsc-corner-logo.jpg";
 
 export const Route = createFileRoute("/upsc-corner")({
   head: () => ({
@@ -69,7 +69,7 @@ function UpscCornerPage() {
       <section className="wrap pt-10 pb-14 md:pt-16 md:pb-20">
         <div className="mx-auto max-w-3xl">
           <img
-            src={logo.url}
+            src={logo}
             alt="OPINEO UPSC CORNER"
             width={1920}
             height={800}
