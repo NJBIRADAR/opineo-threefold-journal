@@ -15,6 +15,13 @@
       "when": 1795665112395,
       "tag": "0001_article_featuring",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795763700000,
+      "tag": "0002_security_hardening",
+      "breakpoints": true
     }
   ]
 }

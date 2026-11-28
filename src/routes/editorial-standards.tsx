@@ -15,6 +15,7 @@ export const Route = createFileRoute("/editorial-standards")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://opineoindia.com/editorial-standards" }],
   }),
   component: StandardsPage,
 });

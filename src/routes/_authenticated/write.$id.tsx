@@ -109,19 +109,28 @@ function Editor() {
     set("sections", f.sections.map((s, j) => (j === i ? { ...s, ...patch } : s)));
 
   async function upload(file: File) {
+    const allowedTypes: Record<string, string> = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp",
+    };
+    const extension = allowedTypes[file.type];
+    if (!extension) { toast.error("Use a JPG, PNG or WebP image."); return; }
     if (file.size > 8 * 1024 * 1024) { toast.error("Images must be under 8 MB."); return; }
+
     setUploading(true);
-    const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
-    const path = `${crypto.randomUUID()}.${ext}`;
-    const up = await supabase.storage.from("article-images").upload(path, file, { contentType: file.type });
-    if (up.error) {
-      setUploading(false);
-      { toast.error("Upload failed. Use a JPG, PNG or WebP image."); return; }
-    }
-    const signed = await supabase.storage.from("article-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+    const path = `${crypto.randomUUID()}.${extension}`;
+    const { error } = await supabase.storage
+      .from("article-images")
+      .upload(path, file, { contentType: file.type, upsert: false });
     setUploading(false);
-    if (signed.error) { toast.error("Upload failed. Please try again."); return; }
-    set("imageUrl", signed.data.signedUrl);
+    if (error) {
+      toast.error("Upload failed. Please use a JPG, PNG or WebP image under 8 MB.");
+      return;
+    }
+
+    const { data } = supabase.storage.from("article-images").getPublicUrl(path);
+    set("imageUrl", data.publicUrl);
   }
 
   async function save(status: "draft" | "published") {
