@@ -4,6 +4,7 @@ import { LogOut, PenLine, Plus, Star } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { SubscribersPanel } from "@/components/site/SubscribersPanel";
 import { canManageArticle } from "@/lib/article-feed";
 import { useWriterRoles } from "@/hooks/use-writer";
 import { supabase } from "@/integrations/supabase/client";
@@ -70,6 +71,7 @@ function Dashboard() {
         <>
           <ArticleList userId={user.id} isAdmin={roles.data.isAdmin} />
           {roles.data.isAdmin && <Writers selfId={user.id} />}
+          {roles.data.isAdmin && <SubscribersPanel />}
         </>
       )}
     </div>

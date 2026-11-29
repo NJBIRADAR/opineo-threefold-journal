@@ -14,6 +14,47 @@ export type Database = {
   }
   public: {
     Tables: {
+      article_read_counts: {
+        Row: {
+          read_count: number
+          slug: string
+        }
+        Insert: {
+          read_count?: number
+          slug: string
+        }
+        Update: {
+          read_count?: number
+          slug?: string
+        }
+        Relationships: []
+      }
+      article_read_openings: {
+        Row: {
+          created_at: string
+          opening_id: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          opening_id: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          opening_id?: string
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_read_openings_slug_fkey"
+            columns: ["slug"]
+            isOneToOne: false
+            referencedRelation: "article_read_counts"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       articles: {
         Row: {
           assessment: string
@@ -98,6 +139,39 @@ export type Database = {
         }
         Relationships: []
       }
+      subscribers: {
+        Row: {
+          consent: boolean
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          interests: string[]
+          mobile_number: string
+          status: string
+        }
+        Insert: {
+          consent?: boolean
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          interests?: string[]
+          mobile_number: string
+          status?: string
+        }
+        Update: {
+          consent?: boolean
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          interests?: string[]
+          mobile_number?: string
+          status?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -127,6 +201,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      record_article_opening: {
+        Args: { p_opening_id: string; p_slug: string }
+        Returns: number
       }
     }
     Enums: {

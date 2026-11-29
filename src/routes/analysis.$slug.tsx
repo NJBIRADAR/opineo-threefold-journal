@@ -1,6 +1,8 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { recordArticleRead } from "@/lib/article-reads.functions";
 
 import { ArticleCard, ArticleMeta } from "@/components/site/ArticleCard";
 import { BrandLogo } from "@/components/site/Logo";
@@ -59,6 +61,32 @@ const likelihoodCls: Record<Likelihood, string> = {
 
 function ArticlePage() {
   const { article } = Route.useLoaderData();
+  const recordRead = useServerFn(recordArticleRead);
+  const opening = useRef<{ slug: string; id: string } | null>(null);
+  const [readState, setReadState] = useState<{ slug: string; count: number } | null>(null);
+  useEffect(() => {
+    if (opening.current?.slug !== article.slug) {
+      opening.current = { slug: article.slug, id: crypto.randomUUID() };
+    }
+    const openingId = opening.current.id;
+    let cancelled = false;
+    // Only mounted article pages record reads, never loaders or link preloads.
+    // Retrying uses the same token; the database transaction is idempotent.
+    async function record() {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const { count } = await recordRead({ data: { slug: article.slug, openingId } });
+          if (!cancelled) setReadState({ slug: article.slug, count });
+          return;
+        } catch {
+          if (cancelled) return;
+          await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+        }
+      }
+    }
+    void record();
+    return () => { cancelled = true; };
+  }, [article.slug, recordRead]);
   const pillar = PILLARS[article.pillar];
   const related = relatedArticles(article, 3);
 
@@ -108,7 +136,7 @@ function ArticlePage() {
               </span>
               <div>
                 <p className="text-sm font-bold">By OPINEO India</p>
-                <ArticleMeta article={article} />
+                <ArticleMeta article={article} reads={readState?.slug === article.slug ? readState.count : undefined} />
               </div>
             </div>
             <ShareControls title={article.title} />

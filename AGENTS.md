@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Subscriber submissions use shared validation and server-only inserts; management uses authenticated administrator functions and RLS. Why: personal details must never be publicly readable or writable.
+- Article reads use slug-keyed persistent counters and unique opening tokens in an atomic server-only database function, called only on article mount. Why: static and published articles need independent counts without preload, render or retry double-counting.
 - Pillars are a single taxonomy in `src/lib/pillars.ts`; components read the accent through `[data-pillar]` → `--pillar` tokens, never per-pillar hard-coded classes. Why: the handoff requires one central theme config driving label, accent, logo and nav.
 - Editorial content lives as typed data in `src/content/` (articles, reports) until a CMS exists. Why: keeps cards, search and pages on one source.
 - Logo variants are derived from the original artwork by recolouring gold accents only and stored as original image files in `public/images/logos/`; all site images remain real files under `public/images/`, referenced by local paths rather than CDN pointer files. Why: the logo geometry must never be redrawn, and the owner requires every image to be visible in GitHub.

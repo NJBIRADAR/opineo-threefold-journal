@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { PillarLabel } from "./PillarMark";
 
-export function ArticleMeta({ article, className }: { article: Article; className?: string }) {
+export function ArticleMeta({ article, className, reads }: { article: Article; className?: string; reads?: number | undefined }) {
   return (
     <p className={cn("text-xs text-muted-foreground", className)}>
       <time dateTime={article.date}>{formatDate(article.date)}</time>
@@ -16,6 +16,7 @@ export function ArticleMeta({ article, className }: { article: Article; classNam
         |
       </span>
       {readMinutes(article)} min read
+      {reads !== undefined && <span aria-live="polite"> · {reads} Reads</span>}
     </p>
   );
 }
