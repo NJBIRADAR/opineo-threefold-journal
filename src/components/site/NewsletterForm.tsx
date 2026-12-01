@@ -115,7 +115,7 @@ export function NewsletterForm({
             {PILLAR_LIST.map((p) => {
               const on = interests.includes(p.key);
               return (
-                <Button
+                <button
                   key={p.key}
                   type="button"
                   data-pillar={p.key}
@@ -128,7 +128,7 @@ export function NewsletterForm({
                 >
                   {on && <Check className="size-3.5" aria-hidden />}
                   {p.name}
-                </Button>
+                </button>
               );
             })}
           </div>

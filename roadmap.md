@@ -4,8 +4,8 @@
 - [x] Three pillar pages with topic filters and 7-part frameworks
 - [x] Article page (TOC, share, outlook, assessment, sources)
 - [x] Reports library, About, Search, Editorial Standards, Subscribe pages
-- [ ] Secure subscriber details with validation, email deduplication and administrator management.
-- [ ] Persistent per-article read counts with idempotent server-side increments; desktop/mobile verification.
+- [x] Secure subscriber details with validation, email deduplication and administrator management.
+- [x] Persistent per-article read counts with idempotent server-side increments; desktop/mobile verification.
 - [x] Private writers' dashboard: sign-in, approve writers, write/edit/publish articles with images
 - [x] UPSC Corner pre-launch page: original logo, academic overview, coming-soon announcement and mobile/desktop checks
 - [x] Show newly published articles in homepage Latest Analysis within seconds.
