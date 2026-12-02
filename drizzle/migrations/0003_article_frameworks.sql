@@ -1,0 +1,2 @@
+ALTER TABLE public.articles ADD COLUMN IF NOT EXISTS outlook jsonb, ADD COLUMN IF NOT EXISTS glance jsonb, ADD COLUMN IF NOT EXISTS series text, ADD COLUMN IF NOT EXISTS image_position text;
+CREATE UNIQUE INDEX IF NOT EXISTS articles_slug_unique ON public.articles (slug);

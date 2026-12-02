@@ -9,10 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import type { ContentKind } from "@/content/types";
+import type { ContentKind, ForecastOutlook, Likelihood } from "@/content/types";
 import { publishedArticlesQuery } from "@/hooks/use-articles";
 import { supabase } from "@/integrations/supabase/client";
-import { CONTENT_KINDS, parseSections, slugify, type DraftSection } from "@/lib/article-row";
+import {
+  CONFIDENCE_LEVELS, CONTENT_KINDS, GLANCE_LABELS, LIKELIHOODS, SCENARIO_NAMES, parseGlance, parseOutlook, parseSections, slugify,
+  usesGlance, usesOutlook, type DraftSection,
+} from "@/lib/article-row";
 import { PILLAR_LIST, PILLARS, isPillarKey, type PillarKey } from "@/lib/pillars";
 
 export const Route = createFileRoute("/_authenticated/write/$id")({
@@ -44,7 +47,20 @@ interface Form {
   status: "draft" | "published";
   slug: string;
   featured: boolean;
+  outlook: Omit<ForecastOutlook, "indicators"> & { indicators: string };
+  glance: Record<(typeof GLANCE_LABELS)[number], string>;
+  series: string;
 }
+
+const EMPTY_OUTLOOK: Form["outlook"] = {
+  horizon: "",
+  confidence: "Low to moderate",
+  baseline: "",
+  scenarios: SCENARIO_NAMES.map((name) => ({ name, description: "", likelihood: "Plausible" as Likelihood })),
+  indicators: "",
+  wouldChange: "",
+};
+const EMPTY_GLANCE: Form["glance"] = { State: "", District: "", Region: "", Series: "" };
 
 const EMPTY: Form = {
   title: "",
@@ -60,6 +76,9 @@ const EMPTY: Form = {
   status: "draft",
   slug: "",
   featured: false,
+  outlook: EMPTY_OUTLOOK,
+  glance: EMPTY_GLANCE,
+  series: "",
 };
 
 const selectCls = "h-10 w-full rounded-md border bg-card px-3 text-sm";
@@ -101,6 +120,23 @@ function Editor() {
       status: r.status === "published" ? "published" : "draft",
       slug: r.slug,
       featured: r.featured,
+      outlook: (() => {
+        const o = parseOutlook(r.outlook);
+        if (!o) return EMPTY_OUTLOOK;
+        const scenarios = SCENARIO_NAMES.map((name, i) => ({
+          name: o.scenarios[i]?.name || name,
+          description: o.scenarios[i]?.description ?? "",
+          likelihood: o.scenarios[i]?.likelihood ?? ("Plausible" as Likelihood),
+        }));
+        return { ...o, scenarios, indicators: o.indicators.join("\n") };
+      })(),
+      glance: (() => {
+        const g = parseGlance(r.glance) ?? [];
+        const out = { ...EMPTY_GLANCE };
+        for (const l of GLANCE_LABELS) out[l] = g.find((x) => x.label === l)?.value ?? "";
+        return out;
+      })(),
+      series: r.series ?? "",
     });
   }, [existing.data]);
 
@@ -140,11 +176,22 @@ function Editor() {
       kind: f.kind,
       image_url: f.imageUrl || null,
       image_alt: f.imageAlt.trim().slice(0, 300),
-      sections: f.sections.map((s) => ({ heading: s.heading.trim(), text: s.text.trim() })),
+      sections: f.sections.map((s) => ({ heading: s.heading.trim(), text: s.text.trim(), ...(s.quote?.trim() ? { quote: s.quote.trim() } : {}) })),
       assessment: f.assessment.trim(),
       sources: f.sources.split("\n").map((s) => s.trim()).filter(Boolean),
       status,
       featured: f.featured,
+      outlook: usesOutlook(f.pillar)
+        ? {
+            horizon: f.outlook.horizon.trim(),
+            confidence: f.outlook.confidence,
+            baseline: f.outlook.baseline.trim(),
+            scenarios: f.outlook.scenarios.map((x) => ({ name: x.name.trim(), description: x.description.trim(), likelihood: x.likelihood })),
+            indicators: f.outlook.indicators.split("\n").map((x) => x.trim()).filter(Boolean),
+            wouldChange: f.outlook.wouldChange.trim(),
+          }
+        : null,
+      glance: usesGlance(f.pillar, f.topic) ? GLANCE_LABELS.map((label) => ({ label, value: f.glance[label].trim() })) : null,
     };
     const res = isNew
       ? await supabase
@@ -260,6 +307,25 @@ function Editor() {
           <Input placeholder="Describe the image (for screen readers)" value={f.imageAlt} onChange={(e) => set("imageAlt", e.target.value)} />
         </div>
 
+        {usesGlance(f.pillar, f.topic) && (
+          <section aria-label="At a glance" className="rounded-md border bg-card">
+            <p className="label-caps border-b px-4 py-3 text-[0.625rem] text-pillar-text">At a glance</p>
+            <div className="grid gap-3 p-4 sm:grid-cols-2">
+              {GLANCE_LABELS.map((l) => (
+                <div key={l} className="grid gap-1.5">
+                  <Label htmlFor={`glance-${l}`}>{l}</Label>
+                  <Input
+                    id={`glance-${l}`}
+                    placeholder={l === "Series" ? "Karnataka 224 · File 001" : ""}
+                    value={f.glance[l]}
+                    onChange={(e) => set("glance", { ...f.glance, [l]: e.target.value })}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         <div className="grid gap-4">
           <div>
             <Label>Article sections</Label>
@@ -283,12 +349,15 @@ function Editor() {
                 )}
               </div>
               <Textarea rows={7} value={s.text} onChange={(e) => setSection(i, { text: e.target.value })} />
+              <Input placeholder="Pull quote (optional)" value={s.quote ?? ""} onChange={(e) => setSection(i, { quote: e.target.value })} />
             </div>
           ))}
           <Button type="button" variant="outline" className="w-fit" onClick={() => set("sections", [...f.sections, { heading: "", text: "" }])}>
             <Plus /> Add section
           </Button>
         </div>
+
+        {usesOutlook(f.pillar) && <OutlookFields value={f.outlook} onChange={(v) => set("outlook", v)} />}
 
         <div className="grid gap-1.5">
           <Label htmlFor="assessment">OPINEO Assessment</Label>
@@ -314,5 +383,59 @@ function Editor() {
         </div>
       </div>
     </div>
+  );
+}
+
+function OutlookFields({ value: o, onChange }: { value: Form["outlook"]; onChange: (v: Form["outlook"]) => void }) {
+  const upd = (patch: Partial<Form["outlook"]>) => onChange({ ...o, ...patch });
+  const updScenario = (i: number, patch: Partial<Form["outlook"]["scenarios"][number]>) =>
+    upd({ scenarios: o.scenarios.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
+  return (
+    <section aria-label="OPINEO Outlook" className="rounded-md border bg-card">
+      <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
+        <h2 className="font-serif text-xl">OPINEO Outlook</h2>
+        <span className="rounded-full bg-pillar px-3 py-1 text-[0.625rem] font-bold uppercase tracking-wider text-white">Forecast</span>
+      </div>
+      <div className="grid gap-4 p-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-1.5">
+            <Label htmlFor="o-horizon">Forecast horizon</Label>
+            <Textarea id="o-horizon" rows={2} value={o.horizon} onChange={(e) => upd({ horizon: e.target.value })} />
+          </div>
+          <div className="grid gap-1.5 content-start">
+            <Label htmlFor="o-confidence">Confidence level</Label>
+            <select id="o-confidence" className={selectCls} value={o.confidence} onChange={(e) => upd({ confidence: e.target.value as ForecastOutlook["confidence"] })}>
+              {CONFIDENCE_LEVELS.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="o-baseline">Baseline</Label>
+          <Textarea id="o-baseline" rows={3} value={o.baseline} onChange={(e) => upd({ baseline: e.target.value })} />
+        </div>
+        <p className="label-caps text-[0.625rem] text-muted-foreground">Scenarios</p>
+        {o.scenarios.map((sc, i) => (
+          <div key={i} className="grid gap-2 rounded-md border bg-background p-3">
+            <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_12rem]">
+              <Input aria-label={`Scenario ${i + 1} name`} value={sc.name} onChange={(e) => updScenario(i, { name: e.target.value })} className="font-serif" />
+              <select aria-label={`${sc.name || "Scenario"} likelihood`} className={selectCls} value={sc.likelihood} onChange={(e) => updScenario(i, { likelihood: e.target.value as Likelihood })}>
+                {LIKELIHOODS.map((l) => <option key={l} value={l}>{l}</option>)}
+              </select>
+            </div>
+            <Textarea aria-label={`${sc.name || "Scenario"} description and assessment`} rows={3} value={sc.description} onChange={(e) => updScenario(i, { description: e.target.value })} />
+          </div>
+        ))}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-1.5">
+            <Label htmlFor="o-indicators">Indicators to watch (one per line)</Label>
+            <Textarea id="o-indicators" rows={5} value={o.indicators} onChange={(e) => upd({ indicators: e.target.value })} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="o-change">What would change this assessment</Label>
+            <Textarea id="o-change" rows={5} value={o.wouldChange} onChange={(e) => upd({ wouldChange: e.target.value })} />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

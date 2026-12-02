@@ -13,8 +13,8 @@ export const publishedArticlesQuery = queryOptions({
   refetchOnWindowFocus: true,
 });
 
-/** Built-in articles plus everything published from the writers' dashboard, newest first. */
+/** Published articles from the dashboard (built-in set was imported there); built-ins only until the first load. */
 export function useAllArticles(): Article[] {
   const { data } = useQuery(publishedArticlesQuery);
-  return mergeArticles(data ?? [], ARTICLES);
+  return data ? mergeArticles(data, []) : mergeArticles([], ARTICLES);
 }

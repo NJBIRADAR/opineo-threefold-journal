@@ -41,3 +41,5 @@ use the editor.
 - Featured choices persist on articles under existing author/admin update policies; dashboard and editor share that field. Why: featuring must survive sessions without granting other writers edit rights.
 - Publishing rights come only from `user_roles` (admin/writer); the first account to sign up becomes admin. Why: owner approves every writer.
 - Educational verticals use independent leaf routes; UPSC Corner is linked from shared top navigation and the footer without becoming a political pillar. Why: keeps it discoverable while preserving the three-pillar taxonomy.
+- All articles, including the former built-in set, live in the `articles` table; `src/content/articles.ts` is only a first-load fallback. Why: every article must be editable from the dashboard.
+- Political Forecasting articles store an `outlook` JSON and Electoral "Constituency Profiles" store a `glance` JSON; the editor shows these frameworks from pillar/topic (`usesOutlook`/`usesGlance`). Why: section-specific layouts must be database-backed.

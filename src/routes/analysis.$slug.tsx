@@ -9,7 +9,7 @@ import { BrandLogo } from "@/components/site/Logo";
 import { PillarLabel } from "@/components/site/PillarMark";
 import { ShareControls } from "@/components/site/ShareControls";
 import { TableOfContents } from "@/components/site/TableOfContents";
-import { getArticle, relatedArticles } from "@/content/articles";
+import { useAllArticles } from "@/hooks/use-articles";
 import { getPublishedArticle } from "@/lib/published.functions";
 import type { Article, Likelihood } from "@/content/types";
 import { logos } from "@/lib/media";
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/analysis/$slug")({
   loader: async ({ params }) => {
-    const article = getArticle(params.slug) ?? (await getPublishedArticle({ data: { slug: params.slug } }));
+    const article = await getPublishedArticle({ data: { slug: params.slug } });
     if (!article) throw notFound();
     return { article };
   },
@@ -88,7 +88,9 @@ function ArticlePage() {
     return () => { cancelled = true; };
   }, [article.slug, recordRead]);
   const pillar = PILLARS[article.pillar];
-  const related = relatedArticles(article, 3);
+  const all = useAllArticles();
+  const others = all.filter((a) => a.slug !== article.slug);
+  const related = [...others.filter((a) => a.pillar === article.pillar), ...others.filter((a) => a.pillar !== article.pillar)].slice(0, 3);
 
   const toc = useMemo(() => {
     const items = article.sections.map((s, i) => ({ id: s.id, label: s.heading, n: i + 1 }));

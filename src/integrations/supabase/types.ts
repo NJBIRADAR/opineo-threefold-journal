@@ -19,6 +19,7 @@ export type Database = {
           read_count: number
           slug: string
         }
+        ComputedFields: never
         Insert: {
           read_count?: number
           slug: string
@@ -35,6 +36,7 @@ export type Database = {
           opening_id: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           opening_id: string
@@ -62,13 +64,17 @@ export type Database = {
           created_at: string
           deck: string
           featured: boolean
+          glance: Json | null
           id: string
           image_alt: string
+          image_position: string | null
           image_url: string | null
           kind: string
+          outlook: Json | null
           pillar: string
           published_at: string | null
-          sections: Json
+          sections: NonNullable<Json>
+          series: string | null
           slug: string
           sources: string[]
           status: string
@@ -76,19 +82,24 @@ export type Database = {
           topic: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assessment?: string
           author_id?: string
           created_at?: string
           deck?: string
           featured?: boolean
+          glance?: Json | null
           id?: string
           image_alt?: string
+          image_position?: string | null
           image_url?: string | null
           kind?: string
+          outlook?: Json | null
           pillar: string
           published_at?: string | null
-          sections?: Json
+          sections?: NonNullable<Json>
+          series?: string | null
           slug: string
           sources?: string[]
           status?: string
@@ -102,13 +113,17 @@ export type Database = {
           created_at?: string
           deck?: string
           featured?: boolean
+          glance?: Json | null
           id?: string
           image_alt?: string
+          image_position?: string | null
           image_url?: string | null
           kind?: string
+          outlook?: Json | null
           pillar?: string
           published_at?: string | null
-          sections?: Json
+          sections?: NonNullable<Json>
+          series?: string | null
           slug?: string
           sources?: string[]
           status?: string
@@ -125,6 +140,7 @@ export type Database = {
           email: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -150,6 +166,7 @@ export type Database = {
           mobile_number: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           consent?: boolean
           created_at?: string
@@ -178,6 +195,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
