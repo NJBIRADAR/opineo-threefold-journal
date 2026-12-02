@@ -3,6 +3,7 @@ import { useId, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 
 import { Button } from "@/components/ui/button";
+import { COUNTRY_CODES } from "@/lib/country-codes";
 import { signupSchema } from "@/lib/newsletter";
 import { subscribe } from "@/lib/subscribers.functions";
 import { PILLAR_LIST, type PillarKey } from "@/lib/pillars";
@@ -23,6 +24,7 @@ export function NewsletterForm({
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
+  const [countryIdx, setCountryIdx] = useState(0);
   const saveSubscription = useServerFn(subscribe);
   const [interests, setInterests] = useState<PillarKey[]>(initialInterest ? [initialInterest] : []);
   const [consent, setConsent] = useState(false);
@@ -35,7 +37,7 @@ export function NewsletterForm({
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (status.kind === "pending") return;
-    const parsed = signupSchema.safeParse({ fullName, mobileNumber, email, interests, consent });
+    const parsed = signupSchema.safeParse({ fullName, mobileNumber: `${COUNTRY_CODES[countryIdx]!.code}${mobileNumber.replace(/^0+/, "")}`, email, interests, consent });
     if (!parsed.success) {
       setStatus({ kind: "error", message: parsed.error.issues[0]?.message ?? "Please check the form." });
       return;
@@ -72,18 +74,26 @@ export function NewsletterForm({
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <div className="grid gap-4">
-        {[
-          { key: "name", label: "Full Name", value: fullName, set: setFullName, type: "text", auto: "name", max: 100, placeholder: "Your full name" },
-          { key: "mobile", label: "Mobile Number (with country code)", value: mobileNumber, set: setMobileNumber, type: "tel", auto: "tel", max: 30, placeholder: "+91 9876543210" },
-        ].map((field) => (
-          <div key={field.key} className="grid gap-2">
-            <label htmlFor={`${id}-${field.key}`} className="text-sm">{field.label}</label>
-            <input id={`${id}-${field.key}`} type={field.type} autoComplete={field.auto} required
-              maxLength={field.max} value={field.value} onChange={(e) => field.set(e.target.value)}
-              placeholder={field.placeholder} disabled={status.kind === "pending"}
-              className={cn("h-11 w-full rounded-md border px-4 text-sm outline-none focus:border-foreground/50", ink ? "border-ink-border bg-transparent text-ink-foreground placeholder:text-ink-muted" : "bg-card text-foreground")} />
+        <div className="grid gap-2">
+          <label htmlFor={`${id}-name`} className="text-sm">Full Name</label>
+          <input id={`${id}-name`} type="text" autoComplete="name" required maxLength={100} value={fullName}
+            onChange={(e) => setFullName(e.target.value)} placeholder="Your full name" disabled={status.kind === "pending"}
+            className={cn("h-11 w-full rounded-md border px-4 text-sm outline-none focus:border-foreground/50", ink ? "border-ink-border bg-transparent text-ink-foreground placeholder:text-ink-muted" : "bg-card text-foreground")} />
+        </div>
+        <div className="grid gap-2">
+          <label htmlFor={`${id}-mobile`} className="text-sm">Mobile Number</label>
+          <div className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-2">
+            <select aria-label="Country code" value={countryIdx} onChange={(e) => setCountryIdx(Number(e.target.value))}
+              disabled={status.kind === "pending"} className={cn(cn("h-11 w-full rounded-md border px-4 text-sm outline-none focus:border-foreground/50", ink ? "border-ink-border bg-transparent text-ink-foreground placeholder:text-ink-muted" : "bg-card text-foreground"), "px-2")}>
+              {COUNTRY_CODES.map((c, i) => (
+                <option key={c.country} value={i}>{c.code} {c.country}</option>
+              ))}
+            </select>
+            <input id={`${id}-mobile`} type="tel" inputMode="tel" autoComplete="tel-national" required maxLength={20}
+              value={mobileNumber} onChange={(e) => setMobileNumber(e.target.value)} placeholder="Mobile number"
+              disabled={status.kind === "pending"} className={cn("h-11 w-full rounded-md border px-4 text-sm outline-none focus:border-foreground/50", ink ? "border-ink-border bg-transparent text-ink-foreground placeholder:text-ink-muted" : "bg-card text-foreground")} />
           </div>
-        ))}
+        </div>
         <label htmlFor={`${id}-email`} className="text-sm">Email Address</label>
         <input
           id={`${id}-email`}

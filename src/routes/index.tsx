@@ -2,7 +2,6 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { ArticleCard } from "@/components/site/ArticleCard";
-import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { PageHero } from "@/components/site/PageHero";
 import { PillarCards } from "@/components/site/PillarCards";
 import { SectionHeader } from "@/components/site/SectionHeader";
@@ -126,7 +125,11 @@ function HomePage() {
               Selected analysis and new research from OPINEO INDIA. No noise, no partisanship.
             </p>
           </div>
-          <NewsletterForm compact />
+          <div className="md:justify-self-end">
+            <Button asChild variant="ink" size="lg">
+              <Link to="/subscribe">Subscribe <ArrowRight /></Link>
+            </Button>
+          </div>
         </section>
       </div>
     </>
